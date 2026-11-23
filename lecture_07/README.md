@@ -27,3 +27,9 @@ This analysis looks at the sound of a woodfire and compares how different STFT w
 ## Running the Analysis
 
 Run the cells in `analysis.ipynb` in order after the .ipynb file provided for the lecture to reproduce the plots. Use an activated virtual environment with `numpy<2.0.0` and `scipy==1.15.3` installed.
+
+## AI use
+
+Gemina 3.5 flash
+
+Used for help with using google colab, readme formatting. 
