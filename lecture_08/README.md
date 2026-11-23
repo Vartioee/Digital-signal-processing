@@ -10,12 +10,12 @@ For Sobel, I smoothed both images with `imgaussfilt(..., 1)` before applying the
 
 For Canny, the sigma value controls the Gaussian smoothing inside the detector:
 
-- Canny with $\sigma = 1$ preserves fine detail, but it does not smooth the Gaussian noise strongly enough. It produced many false edges, especially across flat areas such as the sky.
+- Canny with $\sigma = 1$ preserves fine detail, but it does not smooth the Gaussian noise strongly enough. It produced many false edges, especially across flat areas such as the ground.
 - Canny with $\sigma = 3$ blurs random fluctuations more effectively. It produced fewer false edges and clearer major contours, but thin or low-contrast details could become blurred or disappear.
 
 ## 2. Where was an edge lost or invented?
 
-The most noticeable false edges appeared in the sky of the noisy image. Canny with $\sigma = 1$ found many random contours in this uniform region even though no physical object boundary is present there.
+The most noticeable false edges appeared on the ground and in the sky of the noisy image. Canny with $\sigma = 1$ found many random contours in these uniform regions even though no physical object boundary is present there.
 
 Smoothing and Canny with $\sigma = 3$ could cause false negatives. Thin features such as the tripod struts, coat texture, and distant building details were more likely to be blurred together with the background. Their gradient became too weak for the detector to keep.
 
@@ -27,4 +27,4 @@ The `nnz` result gives the number of edge pixels, but it does not indicate wheth
 
 A high count may mean that a detector found many true boundaries, or it may mean that noise created many false positives. The count also does not show whether edges are correctly located, continuous, or one pixel wide.
 
-Two edge maps can have the same `nnz` value while one accurately traces the object and the other misses boundaries or marks noise. A better evaluation would compare the detected edge map with a ground truth map using precision, recall, F1-score, or Pratt's Figure of Merit.
+Two edge maps can have the same `nnz` value while one accurately traces the object and the other misses boundaries or marks noise. A better evaluation would compare the detected edge map with a ground truth map using precision, recall or F1-score.
